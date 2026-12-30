@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "dependencies": {
+    "@fontsource/barlow": "5.2.5",
+    "@fontsource/cinzel": "5.2.5",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "prettier": "3.5.3"
+  },
+  "scripts": {
+    "test": "node flight.test.cjs && node graphics.test.cjs && node sim.cjs"
+  }
+}
