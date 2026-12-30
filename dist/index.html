@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Ashen Oath</title>
+    <link rel="preload" href="art/oath.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="art"></div>
+    <canvas id="world"></canvas><canvas id="sparks"></canvas>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="gold" x2="0" y2="1">
+          <stop stop-color="#fff2c9" />
+          <stop offset=".4" stop-color="#d9af65" />
+          <stop offset="1" stop-color="#896039" />
+        </linearGradient>
+        <g id="wing" fill="url(#gold)">
+          <path
+            d="M96 41Q75 29 66 22L2 4 19 16 64 28 89 44ZM81 43L61 31 17 18 33 29 61 36ZM78 45L58 38 33 32 52 43 70 45 60 49 46 47 57 53Z"
+          />
+          <path
+            d="M84 37L72 20 51 11 40 1 68 11 82 23 77 9 86 20 90 33 94 35 91 38Z"
+          />
+        </g>
+        <symbol id="crest" viewBox="0 0 200 90">
+          <use href="#wing" />
+          <use href="#wing" transform="translate(200,0) scale(-1,1)" />
+          <path
+            fill="url(#gold)"
+            d="M100 0L105 8 102 13 102 30 117 28 121 33 106 35 104 70 100 88 96 70 94 35 79 33 83 28 98 30 98 13 95 8Z"
+          />
+          <path fill="#34200e" d="M100 37L101.4 41 100 78 98.6 41Z" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14" />
+        </symbol>
+        <symbol id="muted" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="full" viewBox="0 0 24 24">
+          <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path d="M8 5v14M16 5v14" stroke-width="3" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="hud" hidden>
+      <div class="status">
+        <img id="face" alt="" />
+        <div>
+          <div id="who"></div>
+          <div class="bar"><i id="life"></i></div>
+          <div class="bar mana"><i id="skill"></i></div>
+          <small id="health"></small>
+        </div>
+      </div>
+      <div class="quest">
+        <small id="wave"></small>
+        <div id="goal"></div>
+        <div id="gateBox" hidden>
+          <div class="bar"><i id="gate"></i></div>
+        </div>
+      </div>
+      <div id="message"></div>
+      <canvas id="radar" width="240" height="240"></canvas>
+      <div id="team"></div>
+      <div id="abilities"></div>
+      <div id="flightHud" hidden>
+        <div id="flightStats"></div>
+        <div id="lift">
+          <button aria-label="Climb"><kbd>E</kbd> ↑ Climb</button
+          ><button aria-label="Dive"><kbd>Q</kbd> ↓ Dive</button>
+        </div>
+        <button id="flightView" aria-pressed="false">
+          <kbd>V</kbd> <span id="viewName">Side view</span>
+        </button>
+        <small>W / S &nbsp; Speed &nbsp; · &nbsp; A / D &nbsp; Bank</small>
+      </div>
+      <div id="joy"><i></i></div>
+    </div>
+    <main id="ui"></main>
+    <div id="tools">
+      <button id="audio" class="icon" aria-label="Toggle audio"></button
+      ><button id="screen" class="icon" aria-label="Full screen">
+        <svg><use href="#full" /></svg></button
+      ><button class="icon" id="pauseBtn" aria-label="Pause" hidden>
+        <svg><use href="#pause" /></svg>
+      </button>
+    </div>
+    <script src="vendor/three.min.js"></script>
+    <script src="models.js"></script>
+    <script src="rendering.js"></script>
+    <script src="art/plains.js"></script>
+    <script src="terrain.js"></script>
+    <script src="software.js"></script>
+    <script src="flight.js"></script>
+    <script src="fire.js"></script>
+    <script src="battle.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>
